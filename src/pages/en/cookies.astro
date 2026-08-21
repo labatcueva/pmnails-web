@@ -1,0 +1,56 @@
+---
+import LegalLayout from "@/layouts/LegalLayout.astro";
+
+export const prerender = true;
+---
+
+<LegalLayout title="Cookies Policy - Paula Muñoz">
+  <header class="py-8">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl font-bold text-primary">Cookies Policy</h1>
+      <div class="w-20 h-px bg-accent mx-auto mt-4"></div>
+      <p class="text-lg text-muted-foreground mt-2">
+        Information about the use of cookies on our website.
+      </p>
+    </div>
+  </header>
+  <main class="container mx-auto px-4 py-12">
+    <div
+      class="max-w-3xl mx-auto prose dark:prose-invert prose-lg prose-headings:font-[family-name:var(--font-cormorant)] prose-headings:text-4xl prose-p:text-muted-foreground"
+    >
+      <p>
+        At Paula Muñoz Nails, transparency is fundamental. We want to inform you
+        that our website <strong>does not use cookies</strong> of any kind.
+      </p>
+
+      <h2>1. What does this mean?</h2>
+      <p>
+        By not using cookies, we do not store information in your browser or
+        track your activity. Your visit is completely anonymous and private. We
+        do not collect data for analytical, advertising, or personalization
+        purposes.
+      </p>
+
+      <h2>2. Why don't we use cookies?</h2>
+      <p>
+        We have designed our website to be simple and direct. Our goal is to
+        provide you with the information you need about our manicure and
+        pedicure services without the need to collect additional data.
+      </p>
+
+      <h2>3. Your Privacy is Our Priority</h2>
+      <p>
+        We believe in a privacy-respecting web. You can browse our site with the
+        peace of mind that your personal information is not being monitored.
+      </p>
+
+      <div class="text-center mt-12">
+        <a
+          href="/en"
+          class="inline-block bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-3 rounded-full font-medium transition-all hover:scale-105"
+          >Back to home</a
+        >
+      </div>
+    </div>
+  </main>
+</LegalLayout>

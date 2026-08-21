@@ -1,0 +1,106 @@
+---
+
+import { useTranslations } from "@/i18n/utils";
+import { Image } from "astro:assets";
+import LanguagePicker from "./LanguagePicker.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import logo from "@/assets/logo.svg";
+
+interface Props {
+  
+  hideOffers?: boolean;
+}
+
+const { hideOffers = false } = Astro.props;
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<div
+  id="top-bar"
+  role="banner"
+  aria-label={t("nav.topbar")}
+  class="fixed top-0 left-0 right-0 z-30 bg-accent shadow-lg h-14 flex items-center"
+>
+  <div
+    class="max-w-6xl mx-auto px-4 w-full relative flex items-center justify-center"
+  >
+    <!-- Logo (Izquierda) -->
+    <a
+      href={lang === "es" ? "/" : `/${lang}/`}
+      class="absolute left-1 top-1/2 -translate-y-1/2 flex items-center cursor-pointer hover:scale-110 transition-transform w-12 h-12"
+      aria-label={t("nav.home")}
+    >
+      <Image
+        src={logo}
+        alt={t("nav.logo")}
+        loading="eager"
+        class="w-full h-full text-transparent"
+      />
+    </a>
+
+    <!-- Texto de Ofertas (Centrado) - siempre en DOM, controlado por CSS y JS -->
+    <button
+      type="button"
+      id="offers-trigger"
+      data-hide-offers={hideOffers ? "true" : "false"}
+      onclick="window.dispatchEvent(new CustomEvent('open-offer-popup'))"
+      class={`text-center px-10 group bg-transparent border-0 hover:bg-accent/90 transition-colors rounded-lg text-[oklch(0.12_0.01_85)] ${hideOffers ? "hidden" : ""}`}
+      data-umami-event="clic_banner_offers"
+    >
+      <span
+        class="font-cormorant font-bold text-xl sm:text-lg inline-block animate-pulse group-hover:scale-105 transition-transform"
+      >
+        <span class="sm:hidden">{t("popup.title")}</span>
+        <span class="hidden sm:inline">{t("banner.title")}</span>
+      </span>
+    </button>
+
+    <!-- Acciones (Derecha) -->
+    <div
+      class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2"
+    >
+      <ThemeToggle />
+      <LanguagePicker />
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+
+  (function () {
+    const topBar = document.getElementById("top-bar");
+    const offersButton = document.getElementById("offers-trigger");
+    if (!topBar) return;
+
+    function updateOffersVisibility() {
+      if (!offersButton) return;
+      const currentPath = window.location.pathname;
+      const isLegalPage =
+        /\/(privacidad|cookies|terminos)(\/|$)/.test(currentPath) ||
+        /\/en\/(privacidad|cookies|terminos)(\/|$)/.test(currentPath);
+
+      if (isLegalPage) {
+        offersButton.classList.add("hidden");
+      } else {
+        offersButton.classList.remove("hidden");
+      }
+    }
+
+    updateOffersVisibility();
+    document.addEventListener("astro:after-swap", updateOffersVisibility);
+
+    const hasAnimated = sessionStorage.getItem("topbar-animated");
+
+    if (!hasAnimated) {
+
+      topBar.classList.add("animate-fade-in-down", "animate-delay-1000");
+
+      setTimeout(() => {
+        sessionStorage.setItem("topbar-animated", "true");
+        topBar.classList.remove("animate-fade-in-down", "animate-delay-1000");
+      }, 1600);
+    }
+
+  })();
+</script>

@@ -1,0 +1,36 @@
+<script>
+  import confetti from "canvas-confetti";
+
+  function showConfetti() {
+    window.umami?.track("activacion_confeti");
+    const themeColors = [
+      "oklch(0.72 0.18 40)",
+      "oklch(0.95 0.005 85)",
+    ];
+
+    setTimeout(() => {
+      confetti({
+        particleCount: 100,
+        angle: 60,
+        spread: 80,
+        origin: { x: 0, y: 0.7 },
+        colors: themeColors,
+        disableForReducedMotion: false,
+      });
+      confetti({
+        particleCount: 100,
+        angle: 120,
+        spread: 80,
+        origin: { x: 1, y: 0.7 },
+        colors: themeColors,
+        disableForReducedMotion: false,
+      });
+    }, 1200);
+  }
+
+  document.addEventListener("astro:page-load", showConfetti);
+
+  document.addEventListener("astro:before-preparation", () => {
+    document.removeEventListener("astro:page-load", showConfetti);
+  });
+</script>

@@ -1,0 +1,356 @@
+---
+import { Icon } from "astro-icon/components";
+import { SITE_CONFIG } from "@/config/site";
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const isEn = lang === "en";
+
+const whatsappNumber = SITE_CONFIG.contact.whatsapp.replace(/\D/g, "");
+---
+
+<div
+  id="service-drawer"
+  class="fixed inset-0 z-50 flex items-end sm:items-center justify-center pointer-events-none opacity-0 transition-opacity duration-200"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+>
+  <!-- Backdrop -->
+  <div
+    class="service-drawer-backdrop absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer"
+  >
+  </div>
+
+  <!-- Drawer Panel -->
+  <div
+    class="service-drawer-panel relative w-full bg-card shadow-2xl transform transition-all duration-200 ease-out translate-y-full sm:translate-y-4 sm:scale-95 max-h-[88vh] sm:max-h-[85vh] sm:max-w-2xl sm:w-[90%] flex flex-col rounded-t-3xl sm:rounded-2xl overflow-hidden"
+  >
+    <!-- Drag Handle (Mobile) -->
+    <div
+      class="sm:hidden absolute top-0 left-0 right-0 z-20 flex justify-center pt-2 pb-3 bg-linear-to-b from-black/40 to-transparent touch-none"
+    >
+      <div class="w-10 h-1 rounded-full bg-background/80 backdrop-blur-sm">
+      </div>
+    </div>
+
+    <!-- Close Button -->
+    <button
+      class="service-drawer-close absolute top-3 right-3 sm:top-4 sm:right-4 z-10 p-2 rounded-full bg-background/80 hover:bg-background transition-colors shadow-lg"
+      aria-label={isEn ? "Close" : "Cerrar"}
+    >
+      <Icon name="tabler--x" class="h-5 w-5 text-foreground" />
+    </button>
+
+    <!-- Hero Image -->
+    <div
+      class="relative h-44 sm:h-56 shrink-0 overflow-hidden sm:rounded-t-2xl bg-card"
+    >
+      <img
+        id="drawer-image"
+        src=""
+        alt=""
+        class="w-full h-full object-cover opacity-0 transition-opacity duration-500 border-none outline-none appearance-none"
+        loading="eager"
+      />
+      <div
+        class="absolute inset-0 bg-linear-to-t from-card via-card/20 to-transparent"
+      >
+      </div>
+
+      <!-- Title Overlay -->
+      <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-center">
+        <h2
+          id="drawer-title"
+          class="font-cormorant text-3xl sm:text-5xl text-foreground font-medium drop-shadow-lg mb-2 animate-fade-in animate-duration-slow"
+        >
+        </h2>
+        <div
+          class="flex flex-wrap items-center justify-center gap-2 animate-fade-in animate-delay-300 animate-duration-slow"
+        >
+          <div id="drawer-featured" class="hidden">
+            <span
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/90 bg-background/40 backdrop-blur-xs px-2 py-0.5 rounded-full"
+            >
+              <Icon name="tabler--sparkles" class="h-3.5 w-3.5" />
+              <span>{isEn ? "Featured" : "Destacado"}</span>
+            </span>
+          </div>
+          <div id="drawer-premium" class="hidden">
+            <span
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/90 bg-background/40 backdrop-blur-xs px-2 py-0.5 rounded-full"
+            >
+              <Icon name="tabler--award" class="h-3.5 w-3.5" />
+              <span>{isEn ? "Premium" : "Premium"}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content (Scrollable) -->
+    <div
+      class="flex-1 overflow-y-auto px-5 sm:px-8 pb-6 sm:pb-8 pt-4 space-y-5"
+    >
+      <!-- Full Description -->
+      <div>
+        <p
+          id="drawer-description"
+          class="text-muted-foreground leading-relaxed text-base sm:text-lg text-left text-pretty"
+        >
+        </p>
+      </div>
+
+      <!-- Steps -->
+      <div id="drawer-steps-container" class="hidden">
+        <ul id="drawer-steps" class="space-y-2.5 pt-2"></ul>
+      </div>
+
+      <!-- Duration -->
+      <div class="flex items-center gap-2.5 pt-3 border-t border-border">
+        <div class="p-1.5 rounded-full bg-accent/10">
+          <Icon
+            name="tabler--clock"
+            class="h-4 w-4 sm:h-5 sm:w-5 text-accent"
+          />
+        </div>
+        <span class="text-foreground font-medium text-sm sm:text-base">
+          {isEn ? "Duration" : "Duración"}:
+          <span id="drawer-duration"></span>
+        </span>
+      </div>
+
+      <!-- CTA -->
+      <a
+        id="drawer-cta"
+        href={`https://wa.me/${whatsappNumber}`}
+        class="flex items-center justify-center gap-2 w-full py-3.5 px-6 bg-accent text-accent-foreground rounded-xl font-medium hover:bg-accent/90 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-accent/20"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="tabler--brand-whatsapp" class="h-5 w-5" />
+        <span>{isEn ? "Book Appointment" : "Reservar Cita"}</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ lang, whatsappNumber }}>
+
+  let currentService = null;
+
+  function getElements() {
+    return {
+      drawer: document.getElementById("service-drawer"),
+      backdrop: document.querySelector(".service-drawer-backdrop"),
+      panel: document.querySelector(".service-drawer-panel"),
+      closeBtn: document.querySelector(".service-drawer-close"),
+      image: document.getElementById("drawer-image"),
+      title: document.getElementById("drawer-title"),
+      description: document.getElementById("drawer-description"),
+      duration: document.getElementById("drawer-duration"),
+      stepsContainer: document.getElementById("drawer-steps-container"),
+      steps: document.getElementById("drawer-steps"),
+      featured: document.getElementById("drawer-featured"),
+      premium: document.getElementById("drawer-premium"),
+      cta: document.getElementById("drawer-cta"),
+    };
+  }
+
+  function openDrawer(serviceData) {
+    const els = getElements();
+    if (!els.drawer || !els.panel) return;
+
+    if (window.PM_DRAWER.isOpen && currentService?.title === serviceData.title)
+      return;
+
+    if (!window.PM_DRAWER.isOpen) {
+      window.PM_DRAWER.scrollY = window.scrollY;
+    }
+
+    history.pushState(null, "");
+
+    currentService = serviceData;
+    window.PM_DRAWER.isOpen = true;
+
+    if (els.image) {
+      els.image.classList.remove("opacity-100", "animate-zoom-pan");
+      els.image.classList.add("opacity-0");
+      els.image.src = serviceData.image.src;
+      els.image.alt = serviceData.title;
+
+      els.image.onload = () => {
+        els.image.classList.remove("opacity-0");
+        els.image.classList.add("opacity-100", "animate-zoom-pan");
+      };
+    }
+    if (els.title) els.title.textContent = serviceData.title;
+    if (els.description)
+      els.description.textContent = serviceData.fullDescription;
+    if (els.duration) els.duration.textContent = serviceData.duration;
+
+    if (els.featured) {
+      els.featured.classList.toggle("hidden", !serviceData.featured);
+    }
+
+    if (els.premium) {
+      els.premium.classList.toggle(
+        "hidden",
+        serviceData.category !== "Premium",
+      );
+    }
+
+    if (
+      els.steps &&
+      els.stepsContainer &&
+      serviceData.steps &&
+      serviceData.steps.length > 0
+    ) {
+      els.steps.innerHTML = serviceData.steps
+        .map(
+          (step) => `
+          <li class="flex gap-3 text-muted-foreground text-left">
+            <div class="flex-shrink-0 w-4 h-4 mt-1">
+              <svg class="w-full h-full text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <span class="text-sm leading-relaxed flex-1 text-left">${step}</span>
+          </li>
+        `,
+        )
+        .join("");
+      els.stepsContainer.classList.remove("hidden");
+    } else if (els.stepsContainer) {
+      els.stepsContainer.classList.add("hidden");
+    }
+
+    const message =
+      lang === "en"
+        ? `Hi Paula! I'm interested in booking an appointment for the "${serviceData.title}" service. Do you have availability? Thanks!`
+        : `Hola Paula! Me interesa reservar una cita para el servicio "${serviceData.title}". ¿Tienes disponibilidad? ¡Gracias!`;
+    if (els.cta) {
+      els.cta.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    els.drawer.classList.remove("pointer-events-none", "opacity-0");
+    els.drawer.classList.add("pointer-events-auto", "opacity-100");
+    els.drawer.setAttribute("aria-hidden", "false");
+
+    requestAnimationFrame(() => {
+      els.panel.classList.remove(
+        "translate-y-full",
+        "sm:translate-y-4",
+        "sm:scale-95",
+      );
+      els.panel.classList.add(
+        "translate-y-0",
+        "sm:translate-y-0",
+        "sm:scale-100",
+      );
+    });
+
+    document.documentElement.classList.add("drawer-open");
+  }
+
+  function closeDrawer() {
+    const els = getElements();
+    if (!els.drawer || !els.panel) return;
+
+    if (!window.PM_DRAWER.isOpen) return;
+
+    window.PM_DRAWER.isOpen = false;
+
+    els.panel.classList.remove(
+      "translate-y-0",
+      "sm:translate-y-0",
+      "sm:scale-100",
+    );
+    els.panel.classList.add(
+      "translate-y-full",
+      "sm:translate-y-4",
+      "sm:scale-95",
+    );
+
+    els.drawer.classList.remove("opacity-100");
+    els.drawer.classList.add("opacity-0");
+
+    setTimeout(() => {
+      els.drawer.classList.remove("pointer-events-auto");
+      els.drawer.classList.add("pointer-events-none");
+      els.drawer.setAttribute("aria-hidden", "true");
+      if (els.image) {
+        els.image.src = "";
+        els.image.classList.remove("opacity-100", "animate-zoom-pan");
+        els.image.classList.add("opacity-0");
+      }
+      currentService = null;
+    }, 200);
+
+    const targetScrollY = window.PM_DRAWER.scrollY;
+    document.documentElement.classList.remove("drawer-open");
+
+    window.scrollTo({ top: targetScrollY, behavior: "instant" });
+  }
+
+  let touchStartY = 0;
+  let touchEndY = 0;
+
+  function handleTouchStart(e) {
+    touchStartY = e.touches[0].clientY;
+  }
+
+  function handleTouchMove(e) {
+    touchEndY = e.touches[0].clientY;
+  }
+
+  function handleTouchEnd() {
+    const swipeDistance = touchEndY - touchStartY;
+    const panel = document.querySelector(".service-drawer-panel");
+    if (swipeDistance > 80 && panel && panel.scrollTop <= 0) {
+      closeDrawer();
+    }
+  }
+
+  function setupDrawer() {
+    const els = getElements();
+    if (!els.drawer) return;
+
+    window.PM_DRAWER.close = closeDrawer;
+
+    els.backdrop?.addEventListener("click", () => closeDrawer());
+
+    els.closeBtn?.addEventListener("click", () => closeDrawer());
+
+    if (!window.PM_DRAWER_HANDLERS_ATTACHED) {
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && window.PM_DRAWER.isOpen) {
+          closeDrawer();
+        }
+      });
+
+      window.PM_DRAWER_HANDLERS_ATTACHED = true;
+    }
+
+    els.panel?.addEventListener("touchstart", handleTouchStart, {
+      passive: true,
+    });
+    els.panel?.addEventListener("touchmove", handleTouchMove, {
+      passive: true,
+    });
+    els.panel?.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+    window.openServiceDrawer = openDrawer;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupDrawer);
+  } else {
+    setupDrawer();
+  }
+
+  document.addEventListener("astro:page-load", setupDrawer);
+</script>

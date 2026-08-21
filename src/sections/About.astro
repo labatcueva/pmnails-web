@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import aboutImage from "@/assets/pau1.webp";
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<section
+  id="acerca-de"
+  class="pt-24 md:pt-32 pb-8 md:pb-16 bg-background relative z-10"
+>
+  <div
+    class="absolute inset-x-0 -top-40 h-40 bg-linear-to-b from-transparent to-background pointer-events-none"
+  >
+  </div>
+  <div class="container mx-auto px-4">
+    <!-- Hero Section con imagen y texto -->
+    <div class="max-w-7xl mx-auto mb-20 md:mb-32">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <!-- Imagen -->
+        <div class="order-2 md:order-1 scroll-reveal">
+          <div
+            class="relative overflow-hidden rounded-2xl shadow-xl transition-all duration-500 hover:shadow-2xl hover:shadow-accent/20"
+          >
+            <Image
+              src={aboutImage}
+              alt="Paula Muñoz - Manicurista Profesional"
+              width={600}
+              height={900}
+              loading="lazy"
+              class="w-full h-100 md:h-125 object-cover object-top"
+            />
+          </div>
+        </div>
+
+        <!-- Contenido -->
+        <div
+          class="order-1 md:order-2 space-y-6 text-center md:text-left scroll-reveal"
+        >
+          <div class="space-y-2">
+            <h2
+              class="font-cormorant text-6xl md:text-7xl font-light tracking-tight"
+              set:html={t("about.title").replace(
+                "Paula Muñoz",
+                "<br />Paula Muñoz",
+              )}
+            />
+          </div>
+
+          <div class="w-16 h-px bg-accent mx-auto md:mx-0"></div>
+
+          <div class="space-y-4 text-muted-foreground">
+            <p class="text-lg leading-relaxed font-light">
+              {t("about.p1")}
+            </p>
+            <p class="text-lg leading-relaxed font-light">
+              {t("about.p2")}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {}
+  </div>
+</section>
+
+<script>
+  import { trackWhenVisible } from "@/utils/observers";
+
+  document.addEventListener("astro:page-load", () => {
+    trackWhenVisible("acerca-de", "about");
+  });
+</script>

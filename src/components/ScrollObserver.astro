@@ -1,0 +1,66 @@
+---
+
+---
+
+<script>
+
+  const STORAGE_KEY = "pm-animated";
+
+  function getPageKey() {
+    return `${STORAGE_KEY}:${location.pathname}`;
+  }
+
+  function setupScrollAnimations() {
+    const pageKey = getPageKey();
+    const stored = sessionStorage.getItem(pageKey);
+    const animated = JSON.parse(stored || "[]");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            el.classList.add("scroll-triggered");
+            observer.unobserve(el);
+
+            const index = Array.from(
+              document.querySelectorAll(".scroll-reveal"),
+            ).indexOf(el);
+            if (index >= 0 && !animated.includes(index)) {
+              animated.push(index);
+              sessionStorage.setItem(pageKey, JSON.stringify(animated));
+            }
+          }
+        });
+      },
+      {
+        threshold: 0.05,
+        rootMargin: "0px 0px 0px 0px",
+      },
+    );
+
+    const animatedElements = document.querySelectorAll(".scroll-reveal");
+
+    animatedElements.forEach((el, index) => {
+
+      if (el.classList.contains("scroll-triggered")) return;
+
+      if (animated.includes(index)) {
+
+        el.classList.add("no-transition");
+        el.classList.add("scroll-triggered");
+
+        void (el as HTMLElement).offsetHeight;
+
+        el.classList.remove("no-transition");
+        return;
+      }
+
+      observer.observe(el);
+    });
+  }
+
+  document.addEventListener("astro:page-load", setupScrollAnimations);
+
+  setupScrollAnimations();
+</script>

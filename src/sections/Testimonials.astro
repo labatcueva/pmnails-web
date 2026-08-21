@@ -1,0 +1,110 @@
+---
+import { getTestimonialsData } from "@/data/testimonialsData";
+import TestimonialCard from "@/components/TestimonialCard.astro";
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+
+const testimonialsData = getTestimonialsData(lang);
+---
+
+<section
+  class="pt-8 md:pt-16 pb-16 md:pb-24 bg-background relative z-10"
+  id="testimonios"
+>
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto space-y-4 mb-16 text-center scroll-reveal">
+      <h2 class="font-cormorant text-4xl md:text-6xl font-light tracking-tight">
+        {t("testimonials.title")}
+      </h2>
+      <div class="w-20 h-px bg-accent mx-auto"></div>
+      <p class="text-lg text-muted-foreground leading-relaxed">
+        {t("testimonials.subtitle")}
+      </p>
+    </div>
+
+    <div class="relative mt-12">
+      <div class="max-w-7xl mx-auto relative">
+        <div class="embla testimonials-embla py-4">
+          <div class="embla__viewport overflow-hidden">
+            <div class="embla__container">
+              {
+                testimonialsData.map((testimonial) => (
+                  <div class="embla__slide h-full">
+                    <TestimonialCard testimonial={testimonial} />
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+        <!-- Contenedor de dots -->
+        <div class="embla__dots testimonials-dots"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import EmblaCarousel from "embla-carousel";
+    import Autoplay from "embla-carousel-autoplay";
+
+    document.addEventListener("astro:page-load", () => {
+      const viewportNode = document.querySelector(
+        ".testimonials-embla .embla__viewport",
+      );
+      const dotsNode = document.querySelector(".testimonials-dots");
+
+      if (!viewportNode || !dotsNode) return;
+
+      const emblaApi = EmblaCarousel(
+        viewportNode as HTMLElement,
+        {
+          loop: true,
+          align: "start",
+          skipSnaps: false,
+        },
+        [Autoplay({ delay: 4000, stopOnInteraction: false })],
+      );
+
+      let dotNodes: HTMLElement[] = [];
+
+      const createDots = () => {
+        const snapList = emblaApi.scrollSnapList();
+        dotsNode.innerHTML = "";
+
+        snapList.forEach((_, index) => {
+          const dot = document.createElement("button");
+          dot.className = "embla__dot";
+          dot.setAttribute("aria-label", `Ir a testimonio ${index + 1}`);
+          dot.setAttribute("type", "button");
+          dot.addEventListener("click", () => emblaApi.scrollTo(index));
+          dotsNode.appendChild(dot);
+        });
+
+        dotNodes = Array.from(dotsNode.querySelectorAll(".embla__dot"));
+      };
+
+      const updateSelectedDot = () => {
+        const selected = emblaApi.selectedScrollSnap();
+
+        dotNodes.forEach((dot, index) => {
+          if (index === selected) {
+            dot.classList.add("embla__dot--selected");
+          } else {
+            dot.classList.remove("embla__dot--selected");
+          }
+        });
+      };
+
+      createDots();
+      updateSelectedDot();
+
+      emblaApi.on("select", updateSelectedDot);
+      emblaApi.on("reInit", () => {
+        createDots();
+        updateSelectedDot();
+      });
+    });
+  </script>
+</section>

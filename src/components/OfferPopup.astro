@@ -1,0 +1,186 @@
+---
+import { Icon } from "astro-icon/components";
+import { useTranslations } from "@/i18n/utils";
+import { SITE_CONFIG } from "@/config/site";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<div
+  id="offer-popup"
+  class="fixed inset-0 w-screen h-screen bg-black/40 hidden justify-center items-center z-50 backdrop-blur-sm"
+  transition:persist="offer-popup"
+>
+  <div
+    id="offer-popup-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="popup-title"
+    class="bg-card text-card-foreground p-4 sm:p-8 rounded-2xl w-11/12 max-w-lg relative shadow-xl border border-border flex flex-col justify-center text-center sm:h-auto max-h-[80vh] overflow-x-hidden"
+  >
+    <button
+      id="close-popup"
+      aria-label={t("a11y.closePopup")}
+      class="absolute top-4 right-4 sm:top-4 sm:right-6 bg-secondary text-secondary-foreground rounded-full w-8 h-8 flex justify-center items-center cursor-pointer transition-colors hover:bg-secondary/80 z-10"
+    >
+      <Icon name="tabler--x" class="w-5 h-5" />
+    </button>
+
+    <div class="overflow-y-auto">
+      <h2
+        id="popup-title"
+        class="font-cormorant text-3xl sm:text-4xl font-bold mb-2 sm:mb-2 mt-8"
+      >
+        {t("popup.title")}
+      </h2>
+
+      <p class="text-muted-foreground mb-4 sm:mb-6">
+        {t("popup.subtitle")}
+      </p>
+
+      <div class="flex flex-col gap-2 sm:gap-4 mb-4 sm:mb-6">
+        <div
+          class="bg-background border border-dashed border-accent/50 rounded-lg p-2 sm:p-4"
+        >
+          <h3
+            class="font-cormorant text-xl sm:text-2xl font-bold text-accent mb-2"
+          >
+            {t("popup.offer1.title")}
+          </h3>
+          <p class="text-muted-foreground mb-3 sm:mb-4">
+            {t("popup.offer1.p")}
+          </p>
+          <div
+            class="bg-accent/10 text-accent py-1 px-2 sm:py-2 sm:px-6 rounded-full inline-block font-semibold font-inter text-center"
+          >
+            {t("popup.code")}: <span class="font-bold"
+              >{t("popup.offer1.code")}</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="bg-background border border-dashed border-accent/50 rounded-lg p-2 sm:p-4"
+        >
+          <h3
+            class="font-cormorant text-xl sm:text-2xl font-bold text-accent mb-2"
+          >
+            {t("popup.offer2.title")}
+          </h3>
+          <p class="text-muted-foreground mb-3 sm:mb-4">
+            {t("popup.offer2.p")}
+          </p>
+          <div
+            class="bg-accent/10 text-accent py-1 px-2 sm:py-2 sm:px-6 rounded-full inline-block font-semibold font-inter text-center"
+          >
+            {t("popup.code")}: <span class="font-bold"
+              >{t("popup.offer2.code")}</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <a
+        href={SITE_CONFIG.contact.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-umami-event="clic_whatsapp"
+        data-umami-event-source="popup_offers"
+        class="inline-block bg-accent text-accent-foreground py-2 sm:py-3 px-4 sm:px-6 rounded-full font-semibold transition-colors hover:bg-accent/80 font-inter"
+      >
+        {t("popup.cta")}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    let isInitialized = false;
+    let cleanup: (() => void) | null = null;
+
+    const ANIMATIONS = {
+      enter: {
+        popup: ["flex"],
+        modal: ["animate-rubber-band", "animate-duration-1000"],
+      },
+      exit: {
+        popup: ["hidden"],
+        modal: ["animate-zoom-out", "animate-fade-out", "animate-duration-300"],
+      },
+    };
+
+    const setupOfferPopup = () => {
+      if (isInitialized) return;
+      isInitialized = true;
+
+      const popup = document.getElementById("offer-popup");
+      const modal = document.getElementById("offer-popup-modal");
+      const closeButton = document.getElementById("close-popup");
+
+      if (!popup || !modal) return;
+
+      let isClosing = false;
+
+      const closePopup = () => {
+        if (isClosing || popup.classList.contains("hidden")) return;
+        isClosing = true;
+
+        window.umami?.track("cierre_popup", { popup: "offers" });
+
+        modal.classList.remove(...ANIMATIONS.enter.modal);
+        modal.classList.add(...ANIMATIONS.exit.modal);
+
+        document.removeEventListener("keydown", handleEscape);
+
+        setTimeout(() => {
+          popup.classList.remove(...ANIMATIONS.enter.popup);
+          popup.classList.add(...ANIMATIONS.exit.popup);
+          isClosing = false;
+        }, 200);
+      };
+
+      const handleEscape = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          closePopup();
+        }
+      };
+
+      const openPopup = () => {
+        if (!popup.classList.contains("hidden")) return;
+
+        popup.classList.remove(...ANIMATIONS.exit.popup);
+        popup.classList.add(...ANIMATIONS.enter.popup);
+        modal.classList.remove(...ANIMATIONS.exit.modal);
+        modal.classList.add(...ANIMATIONS.enter.modal);
+
+        document.addEventListener("keydown", handleEscape);
+
+        window.umami?.track("apertura_popup", { popup: "offers" });
+      };
+
+      window.addEventListener("open-offer-popup", openPopup);
+      closeButton?.addEventListener("click", closePopup);
+      popup.addEventListener("click", (e) => {
+        if (e.target === popup) closePopup();
+      });
+
+      cleanup = () => {
+        window.removeEventListener("open-offer-popup", openPopup);
+        document.removeEventListener("keydown", handleEscape);
+        closeButton?.removeEventListener("click", closePopup);
+        popup.removeEventListener("click", closePopup);
+
+        isInitialized = false;
+        cleanup = null;
+      };
+    };
+
+    document.addEventListener("astro:page-load", setupOfferPopup);
+
+    document.addEventListener("astro:before-preparation", () => {
+      cleanup?.();
+    });
+  })();
+</script>

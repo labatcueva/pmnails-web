@@ -1,0 +1,63 @@
+---
+import LegalLayout from "@/layouts/LegalLayout.astro";
+
+export const prerender = true;
+---
+
+<LegalLayout title="Política de Privacidad - Paula Muñoz">
+  <header class="py-8">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl font-bold text-primary">Política de Privacidad</h1>
+      <div class="w-20 h-px bg-accent mx-auto mt-4"></div>
+      <p class="text-lg text-muted-foreground mt-2">
+        Tu privacidad es importante para nosotros.
+      </p>
+    </div>
+  </header>
+  <main class="container mx-auto px-4 py-12">
+    <div
+      class="max-w-3xl mx-auto prose dark:prose-invert prose-lg prose-headings:font-[family-name:var(--font-cormorant)] prose-headings:text-4xl prose-p:text-muted-foreground"
+    >
+      <p>
+        En Paula Muñoz Nails, respetamos tu privacidad y nos comprometemos a
+        proteger tus datos personales. Esta política explica cómo recopilamos,
+        usamos y protegemos tu información.
+      </p>
+
+      <h2>1. Información que Recopilamos</h2>
+      <p>
+        Recopilamos información básica de contacto, como tu nombre, número de
+        teléfono y dirección, únicamente para gestionar las citas y ofrecer
+        nuestros servicios a domicilio.
+      </p>
+
+      <h2>2. Uso de la Información</h2>
+      <p>
+        Tus datos se utilizan exclusivamente para coordinar las citas, enviar
+        recordatorios y comunicarnos contigo sobre nuestros servicios. No
+        compartimos tu información con terceros.
+      </p>
+
+      <h2>3. Seguridad de los Datos</h2>
+      <p>
+        Tomamos medidas para proteger tus datos contra el acceso no autorizado.
+        Tu información se almacena de forma segura y solo es accesible por
+        personal autorizado.
+      </p>
+
+      <h2>4. Tus Derechos</h2>
+      <p>
+        Tienes derecho a acceder, corregir o eliminar tu información personal en
+        cualquier momento. Si deseas hacerlo, por favor, contáctanos.
+      </p>
+
+      <div class="text-center mt-12">
+        <a
+          href="/"
+          class="inline-block bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-3 rounded-full font-medium transition-all hover:scale-105"
+          >Volver al inicio</a
+        >
+      </div>
+    </div>
+  </main>
+</LegalLayout>

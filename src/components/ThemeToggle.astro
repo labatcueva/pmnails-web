@@ -1,0 +1,62 @@
+---
+import { Icon } from "astro-icon/components";
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<button
+  id="theme-toggle"
+  class="flex items-center justify-center cursor-pointer transition-all hover:scale-110 active:scale-95 p-1 rounded-lg hover:bg-black/10 dark:hover:bg-white/10"
+  aria-label={t("theme.toggle")}
+>
+  <!-- Icono Sol (se muestra en modo oscuro) -->
+  <Icon name="tabler--sun" class="w-6 h-6 hidden dark:block text-black" />
+  <!-- Icono Luna (se muestra en modo claro) -->
+  <Icon name="tabler--moon" class="w-6 h-6 block dark:hidden text-black" />
+</button>
+
+<script is:inline>
+
+  (() => {
+    const handleToggleClick = () => {
+      const element = document.documentElement;
+      const isDark = element.classList.contains("dark");
+
+      const toggleTheme = () => {
+        element.classList.toggle("dark");
+        const newTheme = element.classList.contains("dark") ? "dark" : "light";
+
+        localStorage.setItem("user_theme_preference", newTheme);
+
+        if (window.umami) {
+          window.umami.track("change_theme", {
+            theme: newTheme,
+            previous_theme: isDark ? "dark" : "light",
+          });
+        }
+      };
+
+      if (document.startViewTransition) {
+        document.startViewTransition(toggleTheme);
+      } else {
+        toggleTheme();
+      }
+    };
+
+    document.addEventListener("astro:page-load", () => {
+      const themeToggle = document.getElementById("theme-toggle");
+      if (themeToggle) {
+        themeToggle.addEventListener("click", handleToggleClick);
+      }
+    });
+
+    document.addEventListener("astro:before-preparation", () => {
+      const themeToggle = document.getElementById("theme-toggle");
+      if (themeToggle) {
+        themeToggle.removeEventListener("click", handleToggleClick);
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,73 @@
+---
+const lang = Astro.currentLocale || "es";
+
+const heroVideos = [
+    "/videos/hero.mp4",
+
+];
+---
+
+<div
+    class="fixed inset-0 -z-10 bg-black overflow-hidden animate-fade-in animate-duration-2000"
+    transition:persist="video-bg"
+>
+    {
+        heroVideos.map((src, index) => (
+            <video
+                id={`hero-video-${index + 1}`}
+                autoplay
+                muted
+                loop
+                playsinline
+                preload={index === 0 ? "auto" : "none"}
+                class={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${index === 0 ? "opacity-100" : "opacity-0"}`}
+            >
+                <source src={src} type="video/mp4" />
+            </video>
+        ))
+    }
+
+    <div
+        class="absolute inset-0 bg-black/10 dark:bg-black/25
+           bg-linear-to-b from-transparent via-background/80 to-background transition-colors duration-300 pointer-events-none"
+    >
+    </div>
+</div>
+
+<script>
+    function initHeroVideos() {
+        const videoElements = document.querySelectorAll(
+            '[id^="hero-video-"]',
+        ) as NodeListOf<HTMLVideoElement>;
+        const videos = Array.from(videoElements);
+
+        if (videos.length <= 1) return;
+
+        let currentIndex = 0;
+        const swapInterval = 8000;
+
+        const intervalId = setInterval(() => {
+            const nextIndex = (currentIndex + 1) % videos.length;
+
+            videos[currentIndex].classList.remove("opacity-100");
+            videos[currentIndex].classList.add("opacity-0");
+
+            videos[nextIndex].classList.remove("opacity-0");
+            videos[nextIndex].classList.add("opacity-100");
+
+            currentIndex = nextIndex;
+        }, swapInterval);
+
+        document.addEventListener(
+            "astro:before-preparation",
+            () => {
+                clearInterval(intervalId);
+            },
+            { once: true },
+        );
+    }
+
+    initHeroVideos();
+
+    document.addEventListener("astro:after-swap", initHeroVideos);
+</script>

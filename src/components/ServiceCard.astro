@@ -1,0 +1,173 @@
+---
+import { Icon } from "astro-icon/components";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  title: string;
+  description: string;
+  fullDescription: string;
+  duration: string;
+  featured?: boolean;
+  category?: string;
+  index?: number;
+  image: ImageMetadata;
+  steps: string[];
+}
+
+const {
+  title,
+  description,
+  fullDescription,
+  duration,
+  featured = false,
+  category,
+  index = 0,
+  image,
+  steps,
+} = Astro.props;
+
+const delay = index * 80;
+
+const serviceData = JSON.stringify({
+  title,
+  description,
+  fullDescription,
+  duration,
+  featured,
+  category,
+  image: {
+    src: image.src,
+    width: image.width,
+    height: image.height,
+  },
+  steps,
+});
+---
+
+<div
+  class:list={[
+    "service-card group relative flex flex-col rounded-xl border bg-card p-6 text-left scroll-reveal cursor-pointer",
+    "hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10 transition-all duration-300",
+    featured && "border-accent/30 bg-accent/5",
+  ]}
+  style={`transition-delay: ${delay}ms;`}
+  data-service={serviceData}
+  data-umami-event={`clic_servicio ${title}`}
+  role="button"
+  tabindex="0"
+  aria-label={`Ver detalles de ${title}`}
+>
+  <!-- Título y Categoría -->
+  <div class="flex items-center justify-between mb-2">
+    <h4
+      class="font-cormorant text-2xl font-medium group-hover:text-accent transition-colors"
+    >
+      {title}
+    </h4>
+    <div class="flex items-center gap-2">
+      {
+        category && (
+          <span class="inline-block text-xs font-medium bg-accent/10 text-accent px-3 py-1 rounded-full">
+            {category}
+          </span>
+        )
+      }
+      {
+        featured && (
+          <Icon
+            name="tabler--sparkles"
+            class="h-5 w-5 text-accent animate-pulse"
+            aria-hidden="true"
+          />
+        )
+      }
+    </div>
+  </div>
+
+  <!-- Descripción -->
+  <p class="text-muted-foreground text-base leading-relaxed grow">
+    {description}
+  </p>
+
+  <!-- Footer: duración + sparkles + ver más -->
+  <div
+    class="flex items-center justify-between text-sm text-muted-foreground pt-5 mt-2 border-t border-border/50"
+  >
+    <div class="flex items-center gap-2">
+      <Icon
+        name="tabler--clock"
+        class="h-4 w-4 text-accent/80"
+        aria-hidden="true"
+      />
+      <span>{duration}</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- Ver más indicator -->
+      <span
+        class="text-xs text-accent/70 group-hover:text-accent transition-colors flex items-center gap-1"
+      >
+        <span
+          class="text-muted-foreground group-hover:text-accent transition-colors"
+          >Ver más</span
+        >
+        <Icon
+          name="tabler--chevron-right"
+          class="h-3.5 w-3.5 transform group-hover:translate-x-0.5 transition-transform"
+          aria-hidden="true"
+        />
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+
+  function setupServiceCards() {
+    const cards = document.querySelectorAll(
+      ".service-card:not([data-initialized])",
+    );
+
+    cards.forEach((card) => {
+
+      card.setAttribute("data-initialized", "true");
+
+      card.addEventListener("click", () => {
+        const serviceData = card.getAttribute("data-service");
+        if (serviceData && window.openServiceDrawer) {
+          try {
+            const parsed = JSON.parse(serviceData);
+
+            parsed.image = {
+              src: parsed.image.src,
+              width: parsed.image.width,
+              height: parsed.image.height,
+            };
+            window.openServiceDrawer(parsed);
+          } catch (e) {
+            console.error("Error parsing service data:", e);
+          }
+        }
+      });
+
+      card.addEventListener("keydown", (e) => {
+        if (e instanceof KeyboardEvent) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (card instanceof HTMLElement) {
+              card.click();
+            }
+          }
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupServiceCards);
+  } else {
+    setupServiceCards();
+  }
+
+  document.addEventListener("astro:page-load", setupServiceCards);
+</script>

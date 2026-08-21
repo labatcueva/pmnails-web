@@ -1,0 +1,109 @@
+---
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+
+const schema = {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    name: "Paula Muñoz - Manicurista Profesional",
+    description: t("meta.schema.description"),
+    url: "https://pmnails.com",
+    logo: "https://pmnails.com/favicon.svg",
+    image: "https://pmnails.com/Paula.jpg",
+    address: {
+        "@type": "PostalAddress",
+        addressLocality: "Valencia",
+        addressCountry: "ES",
+    },
+    telephone: "+34 624 77 47 16",
+    email: "info@pmnails.com",
+    openingHours: ["Mo-Fr 10:00-20:00", "Sa-Su 11:00-19:00"],
+    priceRange: "$",
+    serviceArea: [
+        { "@type": "City", name: "Valencia" },
+        { "@type": "City", name: "Madrid" },
+        { "@type": "City", name: "Alicante" },
+    ],
+    hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: t("meta.schema.services"),
+        itemListElement: [
+            {
+                "@type": "OfferCatalog",
+                name: t("meta.schema.premium"),
+                itemListElement: [
+                    {
+                        "@type": "Offer",
+                        itemOffered: {
+                            "@type": "Service",
+                            name: "Essential Care",
+                        },
+                    },
+                    {
+                        "@type": "Offer",
+                        itemOffered: {
+                            "@type": "Service",
+                            name: "Velvet Touch",
+                        },
+                    },
+                    {
+                        "@type": "Offer",
+                        itemOffered: {
+                            "@type": "Service",
+                            name: "Radiant Glow",
+                        },
+                    },
+                    {
+                        "@type": "Offer",
+                        itemOffered: { "@type": "Service", name: "Pure Grace" },
+                    },
+                    {
+                        "@type": "Offer",
+                        itemOffered: {
+                            "@type": "Service",
+                            name: "Timeless Beauty",
+                        },
+                    },
+                ],
+            },
+            {
+                "@type": "OfferCatalog",
+                name: t("meta.schema.hands"),
+                itemListElement: [
+                    {
+                        "@type": "Offer",
+                        itemOffered: {
+                            "@type": "Service",
+                            name:
+                                lang === "es" ? "Manicura spa" : "Spa Manicure",
+                        },
+                    },
+                    {
+                        "@type": "Offer",
+                        itemOffered: {
+                            "@type": "Service",
+                            name:
+                                lang === "es"
+                                    ? "Esmaltado tradicional"
+                                    : "Traditional Polish",
+                        },
+                    },
+                ],
+            },
+        ],
+    },
+    sameAs: [
+        "https://www.instagram.com/paulam.nailstudio/",
+        "https://www.tiktok.com/@paulam.nailstudio",
+        "https://www.facebook.com/share/1ZofL7Q3nR/",
+    ],
+};
+---
+
+<script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(schema)}
+/>

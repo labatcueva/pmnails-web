@@ -1,0 +1,55 @@
+---
+import ServiceSection from "@/components/ServiceSection.astro";
+import {
+  getPremiumServices,
+  getManosServices,
+  getPiesServices,
+} from "@/data/servicesData";
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+
+const premiumServices = getPremiumServices(lang);
+const manosServices = getManosServices(lang);
+const piesServices = getPiesServices(lang);
+---
+
+<section id="servicios" class="py-24 md:py-32 bg-background relative z-10">
+  <div class="container mx-auto px-4 text-center">
+    <div class="max-w-3xl mx-auto space-y-4 mb-16 scroll-reveal">
+      <h2 class="font-cormorant text-4xl md:text-6xl font-light tracking-tight">
+        {t("services.title")}
+      </h2>
+      <div class="w-20 h-px bg-accent mx-auto"></div>
+      <p class="text-lg text-muted-foreground leading-relaxed">
+        {t("services.subtitle")}
+      </p>
+    </div>
+
+    <ServiceSection title={t("services.premium")} services={premiumServices} />
+
+    <ServiceSection title={t("services.hands")} services={manosServices} />
+
+    <ServiceSection title={t("services.feet")} services={piesServices} />
+  </div>
+</section>
+
+<script>
+  import { setupSectionObservers } from "@/utils/observers";
+
+  document.addEventListener("astro:page-load", () => {
+
+    const sectionTitles = document.querySelectorAll(
+      '#servicios h3[id^="service-section-"]',
+    );
+
+    setupSectionObservers(
+      Array.from(sectionTitles).map((h3) => ({
+        id: h3.id,
+        name: "services",
+        category: h3.textContent?.trim(),
+      })),
+    );
+  });
+</script>

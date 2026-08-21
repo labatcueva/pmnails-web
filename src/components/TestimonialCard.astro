@@ -1,0 +1,89 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import type { Testimonial } from "@/data/testimonialsData";
+
+interface Props {
+  testimonial: Testimonial;
+}
+
+const { testimonial } = Astro.props;
+const stars = Array(5)
+  .fill(0)
+  .map((_, i) => {
+    if (testimonial.rating >= i + 1) return "filled";
+    if (testimonial.rating >= i + 0.5) return "half";
+    return "empty";
+  });
+---
+
+<article
+  class="testimonial-card group bg-card rounded-xl p-8 border border-border flex flex-col h-full text-center min-h-96 transition-all duration-300 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10"
+>
+  <Image
+    src={testimonial.image}
+    alt={`Foto de ${testimonial.name}`}
+    width={80}
+    height={80}
+    loading="eager"
+    class="w-20 h-20 rounded-full mx-auto object-cover shadow-lg text-transparent"
+  />
+  <div class="flex justify-center my-4">
+    {
+      stars.map((starType) => (
+        <Icon
+          name={
+            starType === "filled"
+              ? "tabler--star-filled"
+              : starType === "half"
+                ? "tabler--star-half-filled"
+                : "tabler--star"
+          }
+          class="w-5 h-5 text-accent"
+        />
+      ))
+    }
+  </div>
+  <p class="grow italic text-muted-foreground line-clamp-4">
+    {'"' + testimonial.text + '"'}
+  </p>
+  <div class="mt-6">
+    <strong
+      class="block font-semibold text-card-foreground group-hover:text-accent transition-colors"
+      >{testimonial.name}</strong
+    >
+    <span class="text-sm text-muted-foreground">{testimonial.role}</span>
+  </div>
+</article>
+
+<script>
+  function setupTestimonialsObserver() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const strongElement = entry.target.querySelector("strong");
+            const name = strongElement
+              ? strongElement.textContent.trim()
+              : "Unknown";
+
+            window.umami?.track((props) => ({
+              ...props,
+              name: "testimonial_view",
+              data: { name },
+              url: window.location.pathname,
+            }));
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 },
+    );
+
+    document.querySelectorAll(".testimonial-card").forEach((card) => {
+      observer.observe(card);
+    });
+  }
+
+  document.addEventListener("astro:page-load", setupTestimonialsObserver);
+</script>

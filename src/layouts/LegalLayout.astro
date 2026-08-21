@@ -1,0 +1,30 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import logo from "@/assets/logo.svg?raw";
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<Layout {...Astro.props} hideOffers={true}>
+  <div class="relative z-10 mt-14 pt-4 animate-fade-in">
+    <a
+      href={lang === "es" ? "/" : `/${lang}/`}
+      class="block w-16 h-16 mx-auto text-black dark:text-accent hover:scale-110 transition-transform"
+      aria-label={t("nav.home")}
+    >
+      <div class="w-full h-full" set:html={logo} />
+    </a>
+  </div>
+
+  <div
+    class="relative z-20 container mx-auto px-4 py-8 pt-8 max-w-4xl animate-fade-in animate-delay-200"
+  >
+    <div
+      class="leading-relaxed [&_p]:text-muted-foreground [&_li]:text-muted-foreground"
+    >
+      <slot />
+    </div>
+  </div>
+</Layout>

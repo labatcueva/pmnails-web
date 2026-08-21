@@ -1,0 +1,59 @@
+---
+import LegalLayout from "@/layouts/LegalLayout.astro";
+
+export const prerender = true;
+---
+
+<LegalLayout title="Política de Cookies - Paula Muñoz">
+  <header class="py-8">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl font-bold text-primary">Política de Cookies</h1>
+      <div class="w-20 h-px bg-accent mx-auto mt-4"></div>
+      <p class="text-lg text-muted-foreground mt-2">
+        Información sobre el uso de cookies en nuestro sitio web.
+      </p>
+    </div>
+  </header>
+  <main class="container mx-auto px-4 py-12">
+    <div
+      class="max-w-3xl mx-auto prose dark:prose-invert prose-lg prose-headings:font-[family-name:var(--font-cormorant)] prose-headings:text-4xl prose-p:text-muted-foreground"
+    >
+      <p>
+        En Paula Muñoz Nails, la transparencia es fundamental. Queremos
+        informarte de que nuestro sitio web <strong>no utiliza cookies</strong> de
+        ningún tipo.
+      </p>
+
+      <h2>1. ¿Qué significa esto?</h2>
+      <p>
+        Al no usar cookies, no almacenamos información en tu navegador ni
+        rastreamos tu actividad. Tu visita es completamente anónima y privada.
+        No recopilamos datos con fines analíticos, publicitarios ni de
+        personalización.
+      </p>
+
+      <h2>2. ¿Por qué no usamos cookies?</h2>
+      <p>
+        Hemos diseñado nuestra web para que sea sencilla y directa. Nuestro
+        objetivo es ofrecerte la información que necesitas sobre nuestros
+        servicios de manicura y pedicura sin necesidad de recopilar datos
+        adicionales.
+      </p>
+
+      <h2>3. Tu Privacidad es Nuestra Prioridad</h2>
+      <p>
+        Creemos en una web respetuosa con la privacidad. Puedes navegar por
+        nuestro sitio con la tranquilidad de que tu información personal no está
+        siendo monitorizada.
+      </p>
+
+      <div class="text-center mt-12">
+        <a
+          href="/"
+          class="inline-block bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-3 rounded-full font-medium transition-all hover:scale-105"
+          >Volver al inicio</a
+        >
+      </div>
+    </div>
+  </main>
+</LegalLayout>

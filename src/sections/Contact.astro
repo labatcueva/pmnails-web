@@ -1,0 +1,90 @@
+---
+import { Icon } from "astro-icon/components";
+import { useTranslations } from "@/i18n/utils";
+import { SITE_CONFIG } from "@/config/site";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+const { contact } = SITE_CONFIG;
+---
+
+<section
+  id="contacto"
+  class="py-24 md:py-32 bg-background relative z-10 border-t border-border/50"
+>
+  <div
+    class="absolute inset-x-0 -bottom-40 h-40 bg-linear-to-t from-transparent to-background pointer-events-none"
+  >
+  </div>
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl mx-auto text-center space-y-8 scroll-reveal">
+      <div class="space-y-4">
+        <h2
+          class="font-cormorant text-4xl md:text-6xl font-light tracking-tight"
+        >
+          {t("contact.title")}
+        </h2>
+        <div class="w-20 h-px bg-accent mx-auto"></div>
+        <p class="text-lg text-muted-foreground leading-relaxed">
+          {t("contact.subtitle")}
+        </p>
+      </div>
+
+      <!-- Botones Sociales -->
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-8">
+        <!-- WhatsApp -->
+        <a
+          data-umami-event="clic_cta_contacto WhatsApp"
+          href={contact.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("aria.openWhatsapp")}
+          class="flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-3 rounded-full font-medium transition-all hover:scale-105"
+        >
+          <Icon name="tabler--brand-whatsapp" class="h-5 w-5" />
+          WhatsApp
+        </a>
+
+        <!-- Instagram -->
+        <a
+          data-umami-event="clic_cta_contacto Instagram"
+          href={SITE_CONFIG.social.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t("aria.goInstagram")}
+          class="flex items-center justify-center gap-2 border border-accent/30 hover:bg-accent/10 px-8 py-3 rounded-full font-medium transition-all hover:scale-105 text-foreground"
+        >
+          <Icon name="tabler--brand-instagram" class="h-5 w-5" />
+          Instagram
+        </a>
+
+        <!-- Email -->
+        <a
+          data-umami-event="clic_cta_contacto Email"
+          href={`mailto:${contact.email}`}
+          aria-label={t("aria.sendEmail")}
+          class="flex items-center justify-center gap-2 border border-accent/30 hover:bg-accent/10 px-8 py-3 rounded-full font-medium transition-all hover:scale-105 text-foreground"
+        >
+          <Icon name="tabler--mail" class="h-5 w-5" />
+          Email
+        </a>
+      </div>
+
+      <!-- Horario -->
+      <div class="pt-12 space-y-2 text-muted-foreground">
+        <p class="text-sm">{t("contact.hours.title")}</p>
+        <p class="text-lg">{t("contact.hours.weekday")}</p>
+        <p class="text-lg">{t("contact.hours.weekend")}</p>
+        <!-- <p class="text-sm">Fuera de horario: Previa cita</p> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { trackWhenVisible } from "@/utils/observers";
+
+  document.addEventListener("astro:page-load", () => {
+    trackWhenVisible("contacto", "contact");
+  });
+</script>

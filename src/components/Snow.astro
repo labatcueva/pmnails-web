@@ -1,0 +1,57 @@
+<script>
+  import confetti from "canvas-confetti";
+
+  function showSnow() {
+    var skew = 1;
+    var isActive = true;
+    let frameCount = 0;
+
+    function randomInRange(min: number, max: number): number {
+      return Math.random() * (max - min) + min;
+    }
+
+    function frame() {
+      if (!isActive) return;
+
+      frameCount++;
+      if (frameCount % 15 !== 0) {
+        requestAnimationFrame(frame);
+        return;
+      }
+
+      var ticks = Math.max(200, 500 * 0.8);
+      skew = Math.max(0.8, skew - 0.001);
+
+      var snow = confetti.shapeFromText({ text: "❄️", scalar: 1 });
+
+      confetti({
+        particleCount: 1,
+        startVelocity: 0,
+        ticks: ticks,
+        origin: {
+          x: Math.random(),
+          y: Math.random() * skew - 0.2,
+        },
+        shapes: [snow],
+        gravity: randomInRange(0.4, 0.6),
+        scalar: randomInRange(0.3, 2),
+        drift: randomInRange(-0.4, 0.4),
+        disableForReducedMotion: true,
+      });
+
+      requestAnimationFrame(frame);
+    }
+
+    frame();
+
+    document.addEventListener("astro:before-preparation", () => {
+      isActive = false;
+    });
+  }
+
+  document.addEventListener("astro:page-load", showSnow);
+
+  document.addEventListener("astro:before-preparation", () => {
+    document.removeEventListener("astro:page-load", showSnow);
+  });
+</script>

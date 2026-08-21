@@ -1,0 +1,73 @@
+---
+import { Icon } from "astro-icon/components";
+import { SITE_CONFIG } from "@/config/site";
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<section class="pt-16">
+  <div class="animate-fade-in animate-delay-1000">
+    <div
+      id="socials"
+      class="flex items-center justify-center gap-4 text-foreground/70 animate-jelly animate-delay-1000"
+    >
+      <a
+        href={SITE_CONFIG.social.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("aria.socialInstagram")}
+        class="hover:opacity-80"
+        data-umami-event="social_click Instagram"
+      >
+        <!-- Instagram SVG -->
+        <Icon name="tabler--brand-instagram" width="32" height="32" />
+      </a>
+      <a
+        href={SITE_CONFIG.social.tiktok}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("aria.socialTiktok")}
+        class="hover:opacity-80"
+        data-umami-event="social_click TikTok"
+      >
+        <!-- TikTok SVG -->
+        <Icon name="tabler--brand-tiktok" width="32" height="32" />
+      </a>
+      <a
+        href={SITE_CONFIG.social.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("aria.socialFacebook")}
+        class="hover:opacity-80"
+        data-umami-event="social_click Facebook"
+      >
+        <!-- Facebook SVG -->
+        <Icon name="tabler--brand-facebook" width="32" height="32" />
+      </a>
+      <a
+        href={`mailto:${SITE_CONFIG.contact.email}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("aria.socialEmail")}
+        class="hover:opacity-80"
+        data-umami-event="social_click Email"
+      >
+        <!-- Correo SVG -->
+        <Icon name="tabler--mail" width="32" height="32" />
+      </a>
+      <a
+        href={SITE_CONFIG.contact.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("aria.socialWhatsapp")}
+        class="hover:opacity-80"
+        data-umami-event="social_click WhatsApp"
+      >
+        <!-- WhatsApp SVG -->
+        <Icon name="tabler--brand-whatsapp" width="32" height="32" />
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+
+const flags = {
+  es: { flag: "🇪🇸", label: t("lang.es") },
+  en: { flag: "🇬🇧", label: t("lang.en") },
+};
+
+const nextLang = lang === "es" ? "en" : "es";
+const nextData = flags[nextLang as keyof typeof flags];
+
+let currentPath = Astro.url.pathname;
+if (currentPath.startsWith("/en/")) {
+  currentPath = currentPath.substring(4);
+} else if (currentPath === "/en") {
+  currentPath = "/";
+} else if (currentPath.startsWith("/es/")) {
+  currentPath = currentPath.substring(4);
+} else if (currentPath === "/es") {
+  currentPath = "/";
+}
+
+if (currentPath.startsWith("/") && currentPath.length > 1) {
+  currentPath = currentPath.substring(1);
+} else if (currentPath === "/") {
+  currentPath = "";
+}
+
+const nextPath = getRelativeLocaleUrl(nextLang, currentPath);
+---
+
+<div class="flex items-center">
+  <a
+    id="language-switcher"
+    href={nextPath}
+    data-next-lang={nextLang}
+    aria-label={`${t("lang.switch")} ${nextData.label}`}
+    class="text-xl transition-all hover:scale-125 filter drop-shadow-sm opacity-60 hover:opacity-100"
+    data-umami-event={`change_language to_${nextLang}`}
+  >
+    {nextData.flag}
+  </a>
+</div>
+
+<script is:inline>
+  function updateLanguageLink() {
+    const link = document.getElementById("language-switcher");
+    if (!link) return;
+
+    const nextLang = link.getAttribute("data-next-lang");
+    let currentPath = window.location.pathname;
+
+    if (currentPath.startsWith("/en/")) {
+      currentPath = currentPath.substring(4);
+    } else if (currentPath === "/en") {
+      currentPath = "";
+    } else if (currentPath.startsWith("/es/")) {
+      currentPath = currentPath.substring(4);
+    } else if (currentPath === "/es") {
+      currentPath = "";
+    } else if (currentPath.startsWith("/")) {
+      currentPath = currentPath.substring(1);
+    }
+
+    let nextPath = "/";
+    if (nextLang === "en") {
+      nextPath = "/en/" + currentPath;
+    } else {
+      nextPath = "/" + currentPath;
+    }
+
+    nextPath = nextPath.replace(/\/+/g, "/");
+    if (nextPath !== "/" && nextPath.endsWith("/")) {
+      nextPath = nextPath.substring(0, nextPath.length - 1);
+    }
+
+    link.setAttribute("href", nextPath);
+  }
+
+  updateLanguageLink();
+  document.addEventListener("astro:after-swap", updateLanguageLink);
+</script>

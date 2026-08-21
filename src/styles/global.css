@@ -1,0 +1,421 @@
+@import "tailwindcss";
+@import "tailwind-animations";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.94 0.01 85);
+  --foreground: oklch(0.2 0.02 85);
+  --card: oklch(0.97 0.005 85);
+  --card-foreground: oklch(0.25 0.02 85);
+  --popover: oklch(0.98 0.005 85);
+  --popover-foreground: oklch(0.25 0.02 85);
+  --primary: oklch(0.25 0.02 85);
+  --primary-foreground: oklch(0.96 0.008 85);
+  --secondary: oklch(0.92 0.01 85);
+  --secondary-foreground: oklch(0.25 0.02 85);
+  --muted: oklch(0.92 0.01 85);
+  --muted-foreground: oklch(0.45 0.02 85);
+  --accent: oklch(0.68 0.15 35);
+  --accent-foreground: oklch(0.98 0.005 85);
+  --border: oklch(0.88 0.015 85);
+  --input: oklch(0.88 0.015 85);
+  --ring: oklch(0.68 0.15 35);
+  --radius: 0.5rem;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.12 0.01 85);
+  --foreground: oklch(0.95 0.005 85);
+  --card: oklch(0.15 0.012 85);
+  --card-foreground: oklch(0.95 0.005 85);
+  --popover: oklch(0.15 0.012 85);
+  --popover-foreground: oklch(0.95 0.005 85);
+  --primary: oklch(0.95 0.005 85);
+  --primary-foreground: oklch(0.12 0.01 85);
+  --secondary: oklch(0.22 0.015 85);
+  --secondary-foreground: oklch(0.95 0.005 85);
+  --muted: oklch(0.2 0.012 85);
+  --muted-foreground: oklch(0.65 0.008 85);
+  --accent: oklch(0.72 0.18 40);
+  --accent-foreground: oklch(0.12 0.01 85);
+  --destructive: oklch(0.5 0.2 25);
+  --destructive-foreground: oklch(0.95 0.005 85);
+  --border: oklch(0.22 0.015 85);
+  --input: oklch(0.22 0.015 85);
+  --ring: oklch(0.72 0.18 40);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  /* Fuentes */
+  --font-cormorant: "Cormorant Garamond Variable", Georgia, serif;
+  --font-inter: "Inter Variable", sans-serif;
+
+  /* Colores */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-inter transition-colors duration-300;
+  }
+
+  /* Estilos para títulos con Cormorant */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-cormorant;
+  }
+
+  /* Utility for scroll reveal */
+  .reveal-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ============================================
+   Embla Carousel Styles
+   ============================================ */
+
+/* Estructura base del carousel */
+.embla {
+  overflow: hidden;
+}
+
+.embla__viewport {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+/* Responsive: 2 slides en tablet */
+@media (min-width: 768px) {
+  .embla__slide {
+    flex: 0 0 50%;
+  }
+}
+
+/* Responsive: 3 slides en desktop */
+@media (min-width: 1024px) {
+  .embla__slide {
+    flex: 0 0 33.333%;
+  }
+}
+
+/* Contenedor de dots */
+.embla__dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  min-height: 1.25rem;
+}
+
+/* Dot individual - estado inactivo (solo borde, sin relleno) */
+.embla__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid var(--accent);
+  background-color: transparent;
+  opacity: 0.3;
+}
+
+.embla__dot:hover {
+  opacity: 0.5;
+}
+
+/* Dot activo - replicando w-7 de Tailwind con fondo lleno */
+.embla__dot--selected {
+  width: 1.75rem;
+  background-color: var(--accent);
+  opacity: 1;
+}
+
+/* ============================================
+   Sistema de Scroll Animations - CORREGIDO
+   ============================================ */
+
+/* Estado inicial: oculto y desplazado */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Estado activo: visible y en posición original */
+.scroll-reveal.scroll-triggered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Deshabilitar transiciones temporalmente al restaurar desde sessionStorage */
+.scroll-reveal.no-transition {
+  transition: none !important;
+}
+
+/* Delays progresivos opcionales para elementos en grupo */
+.scroll-reveal.delay-100 {
+  transition-delay: 100ms;
+}
+
+.scroll-reveal.delay-200 {
+  transition-delay: 200ms;
+}
+
+.scroll-reveal.delay-300 {
+  transition-delay: 300ms;
+}
+
+.scroll-reveal.delay-400 {
+  transition-delay: 400ms;
+}
+
+.scroll-reveal.delay-500 {
+  transition-delay: 500ms;
+}
+
+/* Excepción para el Hero: asegurar visibilidad inmediata */
+.hero-section .scroll-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: none;
+}
+
+/* ============================================
+   Service Drawer - Bottom Sheet Styles
+   ============================================ */
+
+/* Drawer scrollbar styling */
+.service-drawer-panel ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.service-drawer-panel ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.service-drawer-panel ::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.service-drawer-panel ::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  filter: brightness(1.1);
+}
+
+/* Touch action and overscroll behavior for swipe gestures */
+.service-drawer-panel {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+/* Prevent scroll-reveal animations and jumping while drawer is open or closing */
+html.drawer-open,
+html.drawer-open body {
+  scroll-behavior: auto !important;
+}
+
+html.drawer-open .scroll-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Prevent scroll when drawer is open - aplicar en html para preservar scroll position */
+html.drawer-open {
+  overflow: hidden;
+}
+
+html.drawer-open body {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Service card hover effects */
+.service-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(var(--accent), 0.03) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+/* Focus styles for accessibility */
+.service-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Drawer backdrop animation enhancement */
+.service-drawer-backdrop {
+  transition: opacity 0.2s ease;
+}
+
+/* Mobile-specific drawer adjustments */
+@media (max-width: 640px) {
+  .service-drawer-panel {
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+  }
+
+  /* Ensure smooth momentum scrolling on iOS */
+  .service-drawer-panel > div:last-child {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Safe area insets for modern mobile devices */
+@supports (padding: max(0px)) {
+  .service-drawer-panel {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ============================================
+   Global Animations
+   ============================================ */
+@keyframes zoom-pan {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: scale(1.15) translate3d(2%, -2%, 0) rotate(0.5deg);
+  }
+
+  50% {
+    transform: scale(1.25) translate3d(-3%, -4%, 0) rotate(-1deg);
+  }
+
+  75% {
+    transform: scale(1.15) translate3d(1%, 2%, 0) rotate(0.5deg);
+  }
+
+  100% {
+    transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.animate-zoom-pan {
+  animation: zoom-pan 18s ease-in-out infinite;
+  will-change: transform;
+}

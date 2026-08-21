@@ -1,0 +1,77 @@
+---
+import logo from "@/assets/logo.svg?raw";
+import Socials from "./Socials.astro";
+import { Icon } from "astro-icon/components";
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<section
+  id="inicio"
+  class="hero-section relative h-screen md:h-dvh flex flex-col overflow-hidden"
+>
+  <div
+    class="relative z-10 container mx-auto px-4 text-center flex flex-col items-center justify-start pt-24 md:justify-center md:pt-0 grow"
+  >
+    <div class="max-w-4xl mx-auto space-y-6 md:space-y-8">
+      <a
+        data-umami-event="hero_click Logo"
+        href={lang === "es" ? "/" : `/${lang}/`}
+        aria-label={t("aria.reloadHome")}
+        class="block w-32 h-32 md:w-40 md:h-40 mx-auto animate-fade-in-up animate-delay-1000 text-black dark:text-accent transition-opacity hover:opacity-80"
+      >
+        <div class="w-full h-full" set:html={logo} />
+      </a>
+      <div class="space-y-2">
+        <p
+          class="text-sm tracking-[0.3em] uppercase text-muted-foreground font-light animate-fade-in-up animate-delay-500"
+          set:html={t("hero.subtitle")}
+        />
+        <h1
+          class="font-cormorant text-6xl md:text-8xl font-light tracking-tight text-balance animate-fade-in-up animate-delay-200"
+        >
+          {t("hero.title")}
+        </h1>
+      </div>
+
+      <p
+        class="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light animate-fade-in-up animate-delay-500"
+      >
+        {t("hero.description")}
+      </p>
+    </div>
+
+    <Socials />
+
+    <div class="pt-8 md:pt-12">
+      <a
+        data-umami-event="hero_cta_click Reserva"
+        href="#contacto"
+        class="inline-block bg-accent hover:bg-accent/90 text-accent-foreground px-6 py-3 text-base rounded-full transition-all hover:scale-105 font-medium animate-fade-in-up animate-delay-1000"
+        aria-label={t("aria.navServices")}
+      >
+        {t("hero.cta")}
+      </a>
+    </div>
+
+    <div
+      class="absolute bottom-16 animate-fade-in-up animate-delay-1000 w-full"
+    >
+      <div class="animate-pulse">
+        <a
+          data-umami-event="hero_click Chevron Down"
+          href="#acerca-de"
+          aria-label={t("aria.scrollDown")}
+        >
+          <Icon
+            name="tabler--chevron-down"
+            class="w-8 h-8 text-muted-foreground mx-auto hover:text-foreground transition-colors"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

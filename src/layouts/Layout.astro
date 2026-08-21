@@ -1,0 +1,198 @@
+---
+import "@/styles/global.css";
+import "@fontsource-variable/cormorant-garamond?display=swap";
+import "@fontsource-variable/inter?display=swap";
+import cormorantWoff2 from "@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url";
+import { ClientRouter } from "astro:transitions";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import { SEO } from "astro-seo";
+import Footer from "@/sections/Footer.astro";
+import { useTranslations } from "@/i18n/utils";
+import WhatsAppButton from "@/components/WhatsAppButton.astro";
+import TopBar from "@/components/TopBar.astro";
+import ServiceDrawer from "@/components/ServiceDrawer.astro";
+import OfferPopup from "@/components/OfferPopup.astro";
+import Schema from "@/components/Schema.astro";
+import ScrollObserver from "@/components/ScrollObserver.astro";
+import VideoBackground from "@/components/VideoBackground.astro";
+import { SITE_CONFIG } from "@/config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  hideOffers?: boolean;
+  shouldIndex?: boolean;
+}
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+
+const cleanSubtitle = t("hero.subtitle").replace(/<[^>]*>/g, " ");
+const isProduction =
+  Astro.url.hostname === "pmnails.com" ||
+  Astro.url.hostname === "www.pmnails.com";
+const {
+  title = t("hero.title") + " - " + cleanSubtitle,
+  description = t("meta.description"),
+  hideOffers: propHideOffers,
+  shouldIndex = isProduction,
+} = Astro.props;
+
+const autoDetectLegalPage =
+  Astro.url.pathname.match(/\/(privacidad|cookies|terminos)(\/|$)/) ||
+  Astro.url.pathname.match(/\/en\/(privacidad|cookies|terminos)(\/|$)/);
+const hideOffers =
+  propHideOffers !== undefined ? propHideOffers : !!autoDetectLegalPage;
+---
+
+<!doctype html>
+<html lang={lang} class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+
+      window.PM_DRAWER = {
+        isOpen: false,
+        close: null,
+        scrollY: 0,
+      };
+
+      const blockAstro = (e) => {
+        if (window.PM_DRAWER.isOpen) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      };
+      document.addEventListener("astro:before-preparation", blockAstro, {
+        capture: true,
+      });
+      document.addEventListener("astro:before-swap", blockAstro, {
+        capture: true,
+      });
+
+      window.addEventListener("popstate", () => {
+        if (window.PM_DRAWER.isOpen && window.PM_DRAWER.close) {
+          window.PM_DRAWER.close(true);
+        }
+      });
+
+      document.addEventListener("astro:after-swap", () => {
+        window.PM_DRAWER.isOpen = false;
+        document.documentElement.classList.remove("drawer-open");
+      });
+
+      const initializeTheme = () => {
+
+        const userPreference = localStorage.getItem("user_theme_preference");
+        if (userPreference === "light") {
+          document.documentElement.classList.remove("dark");
+        }
+
+      };
+
+      initializeTheme();
+
+      document.addEventListener("astro:after-swap", initializeTheme);
+    </script>
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={cormorantWoff2}
+      crossorigin
+    />
+
+    <SEO
+      title={title}
+      description={description}
+      noindex={!shouldIndex}
+      nofollow={!shouldIndex}
+      canonical={`https://pmnails.com${Astro.url.pathname}`}
+      languageAlternates={[
+        {
+          hrefLang: "es",
+          href: `https://pmnails.com${Astro.url.pathname.replace(/^\/en/, "")}`,
+        },
+        {
+          hrefLang: "en",
+          href: `https://pmnails.com/en${Astro.url.pathname.replace(/^\/en/, "")}`,
+        },
+        {
+          hrefLang: "x-default",
+          href: `https://pmnails.com${Astro.url.pathname.replace(/^\/en/, "")}`,
+        },
+      ]}
+      openGraph={{
+        basic: {
+          title: title,
+          type: "website",
+          image: "https://pmnails.com/Paula.jpg",
+        },
+      }}
+      extend={{
+        meta: [
+          {
+            name: "viewport",
+            content: "width=device-width, initial-scale=1.0, maximum-scale=5.0",
+          },
+          { name: "author", content: "Paula Muñoz" },
+          {
+            name: "keywords",
+            content: "manicura, pedicura, uñas, belleza, a domicilio",
+          },
+          { name: "theme-color", content: "#1f1f1f" },
+          { name: "apple-mobile-web-app-capable", content: "yes" },
+          {
+            name: "apple-mobile-web-app-status-bar-style",
+            content: "black-translucent",
+          },
+          { name: "apple-mobile-web-app-title", content: "PM Nails" },
+          { name: "mobile-web-app-capable", content: "yes" },
+        ],
+      }}
+    />
+
+    <!-- Umami Analytics -->
+    <script
+      is:inline
+      async
+      defer
+      src="/anal.js"
+      data-website-id={SITE_CONFIG.analytics.websiteId}
+      data-host-url={SITE_CONFIG.analytics.umamiHost}
+      data-auto-track="true"
+      data-domains="pmnails.com,www.pmnails.com"></script>
+
+    <!-- Schema.org JSON-LD -->
+    <Schema />
+  </head>
+
+  <body
+    class="text-foreground font-inter antialiased flex flex-col min-h-screen"
+  >
+    <VideoBackground />
+    <OfferPopup />
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent text-transparent px-4 py-2 rounded-md z-40"
+      >{t("nav.skip")}</a
+    >
+    <TopBar hideOffers={hideOffers} />
+    <main id="main" class="grow">
+      <slot />
+    </main>
+    <WhatsAppButton />
+    <ServiceDrawer lang={lang} />
+    <Footer />
+    <ClientRouter />
+    <SpeedInsights />
+    <ScrollObserver />
+  </body>
+</html>

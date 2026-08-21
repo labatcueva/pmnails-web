@@ -1,0 +1,72 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import logo from "@/assets/logo.svg?raw";
+import { Icon } from "astro-icon/components";
+import { useTranslations } from "@/i18n/utils";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+
+export const prerender = true;
+---
+
+<Layout title={t("404.title")}>
+  <main class="relative h-screen md:h-dvh flex flex-col overflow-hidden">
+    
+    <div class="fixed inset-0 z-[-1] bg-black overflow-hidden" transition:persist>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      >
+        <source src="/videos/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-black/10 dark:bg-black/25 bg-linear-to-b from-transparent via-background/80 to-background"></div>
+    </div>
+
+    <div
+      class="relative z-10 container mx-auto px-4 text-center flex flex-col items-center justify-center grow"
+    >
+      <div class="max-w-md mx-auto space-y-6">
+        <div
+          class="w-24 h-24 md:w-32 md:h-32 mx-auto text-accent animate-fade-in-up animate-delay-1000"
+          set:html={logo}
+          aria-label={t("nav.logo")}
+        />
+
+        <div class="space-y-2">
+          <p
+            class="text-sm tracking-[0.3em] uppercase text-muted-foreground animate-fade-in-up animate-delay-500"
+            set:html={t("hero.subtitle")}
+          />
+          <h1
+            class="font-cormorant text-5xl md:text-6xl font-light animate-fade-in-up animate-delay-200"
+          >
+            {t("hero.title")}
+          </h1>
+        </div>
+
+        <h2
+          class="text-6xl md:text-7xl font-light font-cormorant text-accent/50 animate-fade-in-up animate-delay-500"
+        >
+          Error 404
+        </h2>
+
+        <p class="text-muted-foreground animate-fade-in-up animate-delay-500">
+          {t("404.message")}
+        </p>
+
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-accent-foreground px-6 py-3 text-base rounded-full transition-all hover:scale-105 font-medium animate-fade-in-up animate-delay-1000"
+        >
+          <Icon name="tabler--arrow-left" class="w-5 h-5" />
+          {t("404.backHome")}
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>

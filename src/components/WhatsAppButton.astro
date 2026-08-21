@@ -1,0 +1,74 @@
+---
+import { Icon } from "astro-icon/components";
+import { useTranslations } from "@/i18n/utils";
+import { SITE_CONFIG } from "@/config/site";
+
+const lang = Astro.currentLocale || "es";
+const t = useTranslations(lang as any);
+---
+
+<a
+  id="whatsapp-sticky"
+  href={SITE_CONFIG.contact.whatsapp}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fixed bottom-6 right-6 z-40 bg-accent text-accent-foreground p-3.5 rounded-full shadow-2xl transition-all duration-1000 ease-in-out hover:scale-110 active:scale-95 sm:bottom-8 sm:right-8 group translate-y-32 opacity-0 pointer-events-none"
+  aria-label={t("whatsapp.aria")}
+  data-umami-event="clic_whatsapp sticky_button"
+>
+  <Icon name="tabler--brand-whatsapp" class="w-8 h-8 drop-shadow-md" />
+
+  <span
+    class="absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-card text-card-foreground px-3 py-1.5 rounded-lg text-sm font-medium shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none border border-border hidden sm:block"
+  >
+    {t("whatsapp.aria")}
+  </span>
+</a>
+
+<script>
+  function setupWhatsAppVisibility() {
+    const button = document.getElementById("whatsapp-sticky");
+    const heroSection = document.getElementById("inicio");
+
+    if (!button || !heroSection) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+
+            button.classList.remove(
+              "translate-y-32",
+              "opacity-0",
+              "pointer-events-none",
+            );
+            button.classList.add(
+              "translate-y-0",
+              "opacity-100",
+              "pointer-events-auto",
+            );
+          } else {
+
+            button.classList.add(
+              "translate-y-32",
+              "opacity-0",
+              "pointer-events-none",
+            );
+            button.classList.remove(
+              "translate-y-0",
+              "opacity-100",
+              "pointer-events-auto",
+            );
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+      },
+    );
+
+    observer.observe(heroSection);
+  }
+
+  document.addEventListener("astro:page-load", setupWhatsAppVisibility);
+</script>

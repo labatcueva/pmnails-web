@@ -1,0 +1,66 @@
+---
+import ServiceCard from "@/components/ServiceCard.astro";
+import type { Service } from "@/data/servicesData";
+
+interface Props {
+  title: string;
+  services: Service[];
+  note?: string;
+}
+
+const { title, services, note } = Astro.props;
+---
+
+<div class="mb-20 last:mb-0">
+  <h3
+    id={`service-section-${title.toLowerCase().replace(/\s+/g, "-")}`}
+    class="text-2xl md:text-3xl font-cormorant font-light text-center mb-8 text-accent scroll-reveal"
+  >
+    {title}
+  </h3>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+    {
+      services.map((service, index) => (
+        <ServiceCard
+          title={service.title}
+          description={service.description}
+          fullDescription={service.fullDescription}
+          duration={service.duration}
+          featured={service.featured}
+          category={service.category}
+          image={service.image}
+          steps={service.steps}
+          index={index}
+        />
+      ))
+    }
+  </div>
+
+  {
+    note && (
+      <p class="text-muted-foreground mt-8 italic text-center text-sm md:text-base scroll-reveal">
+        {note}
+      </p>
+    )
+  }
+</div>
+
+<script>
+  import { setupSectionObservers } from "@/utils/observers";
+
+  document.addEventListener("astro:page-load", () => {
+
+    const sectionTitles = document.querySelectorAll(
+      '#servicios h3[id^="service-section-"]',
+    );
+
+    setupSectionObservers(
+      Array.from(sectionTitles).map((h3) => ({
+        id: h3.id,
+        name: "services",
+        category: h3.textContent?.trim(),
+      })),
+    );
+  });
+</script>

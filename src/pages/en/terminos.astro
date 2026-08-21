@@ -1,0 +1,76 @@
+---
+import LegalLayout from "@/layouts/LegalLayout.astro";
+
+export const prerender = true;
+---
+
+<LegalLayout title="Terms and Conditions - Paula Muñoz">
+  <header class="py-8">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl font-bold text-primary">Terms and Conditions</h1>
+      <div class="w-20 h-px bg-accent mx-auto mt-4"></div>
+      <p class="text-lg text-muted-foreground mt-2">
+        Important information about the use of our services.
+      </p>
+    </div>
+  </header>
+  <main class="container mx-auto px-4 py-12">
+    <div
+      class="max-w-3xl mx-auto prose dark:prose-invert prose-lg prose-headings:font-[family-name:var(--font-cormorant)] prose-headings:text-4xl prose-p:text-muted-foreground"
+    >
+      <p>
+        Welcome to Paula Muñoz Nails' Terms and Conditions. By accessing and
+        using our services, you agree to comply with the following conditions.
+        Please read them carefully.
+      </p>
+
+      <h2>1. Services Offered</h2>
+      <p>
+        We offer manicure and pedicure services at home, by confirmed
+        appointment. We strive to provide the highest quality and
+        professionalism in each treatment.
+      </p>
+
+      <h2>2. Appointment and Cancellation Process</h2>
+      <p>
+        Appointments must be requested through our contact channels and will be
+        confirmed according to availability. If you need to cancel or
+        reschedule, we appreciate you doing so at least 24 hours in advance.
+      </p>
+
+      <h2>3. Customer Responsibility</h2>
+      <p>
+        To ensure an optimal experience, it is important that the workspace is
+        clean and well-lit. We appreciate your cooperation in creating a
+        suitable environment for the service.
+      </p>
+
+      <h2>4. Payments</h2>
+      <p>
+        Payments will be made in cash or through the electronic payment methods
+        indicated at the end of the service.
+      </p>
+
+      <h2>5. Modifications to the Terms</h2>
+      <p>
+        We reserve the right to modify these terms at any time. Updates will be
+        posted on this page and will take effect immediately.
+      </p>
+
+      <h2>6. Copyright</h2>
+      <p>
+        © {new Date().getFullYear()} Paula Muñoz Nails. All rights reserved. The content,
+        design, and materials of this website are protected by intellectual property
+        laws.
+      </p>
+
+      <div class="text-center mt-12">
+        <a
+          href="/en"
+          class="inline-block bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-3 rounded-full font-medium transition-all hover:scale-105"
+          >Back to home</a
+        >
+      </div>
+    </div>
+  </main>
+</LegalLayout>
